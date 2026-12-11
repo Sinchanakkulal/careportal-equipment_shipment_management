@@ -3,7 +3,8 @@
 # ~~~~
 
 # An example controller showing a sample home page
-GET     /                           controllers.HomeController.index()
+GET   /                  controllers.HomeController.index()
+GET   /api/auth/index    controllers.HomeController.check(request: Request)
 
 #Equipment
 POST    /api/equipment    controllers.EquipmentController.create(request: Request)
@@ -25,3 +26,10 @@ GET     /api/activity                   controllers.ActivityController.list()
 #Frontend files from the public/ folder
 GET     /assets/*file            controllers.Assets.versioned(path="/public", file: Asset)
 
+#signup
+POST   /api/auth/signup         controllers.AuthController.signup(request: Request)
+
+#login
+POST   /api/auth/login          controllers.AuthController.login(request: Request)
+
+POST   /api/auth/logout         controllers.AuthController.logout(request: Request)

@@ -10,7 +10,6 @@ import java.sql.Connection;
 import java.sql.SQLException;
 
 import dto.EquipmentResponse;
-import dto.PagedResponse;
 import dto.ShipmentRequest;
 import dto.ShipmentResponse;
 import dto.StatusChangeRequest;
@@ -166,6 +165,10 @@ public class ShipmentService {
             if (!Objects.equals(current.getTrackingNumber(), request.getTrackingNumber())) {
                 throw new ValidationException("The tracking number of a shipment cannot be changed.");
             }
+            // if (!Objects.equals(current.getTrackingNumber(), request.getTrackingNumber())
+            //     && shipmentRepository.existsByTrackingNumber(connect, request.getTrackingNumber())) {
+            // throw new DuplicateResourceException("Tracking number already exists");
+            // }
 
             // keep the dates consistent once the shipment has been delivered
             if (current.getActualDeliveryDate() != null && shipmentDate.isAfter(current.getActualDeliveryDate())) {

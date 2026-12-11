@@ -127,7 +127,7 @@ public class ShipmentRepository {
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setLong(1, id);
             try (ResultSet rs = statement.executeQuery()) {
-                return rs.next() ? Optional.of(map(rs,true)) : Optional.empty();
+                return rs.next() ? Optional.of(map(rs,false)) : Optional.empty();
             }
         }
     }

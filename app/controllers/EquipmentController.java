@@ -5,7 +5,6 @@ import javax.inject.Inject;
 import actions.UserContextAction;
 import common.ApiResponses;
 import common.JsonBody;
-import common.QueryParams;
 import dto.EquipmentRequest;
 import dto.EquipmentResponse;
 import play.mvc.Controller;
@@ -16,6 +15,7 @@ import services.EquipmentService;
 import dto.StatusChangeRequest;
 import play.libs.Json;
 
+@With(UserContextAction.class)
 public class EquipmentController extends Controller {
 
     private final EquipmentService equipmentService;
@@ -26,7 +26,7 @@ public class EquipmentController extends Controller {
     }
 
     /** POST /api/equipment  ->  201 + the created record */
-    @With(UserContextAction.class)
+    
     public Result create(Http.Request request) {
         EquipmentRequest body = JsonBody.parse(request, EquipmentRequest.class);
         String userId = request.attrs().get(UserContextAction.USER_ID);
@@ -35,7 +35,7 @@ public class EquipmentController extends Controller {
         return ApiResponses.created(created);
     }
 
-    /** STEP 4: GET /api/equipment?search=&status=&type=&page=&size=  ->  200 + PagedResponse */
+    /** STEP 4: GET /api/equipment ->  200 */
     public Result list() {
         return ok(Json.toJson(equipmentService.list()));
     }
@@ -46,7 +46,6 @@ public class EquipmentController extends Controller {
     }
 
     /** STEP 5: PUT /api/equipment/:id  ->  200 + the updated record */
-    @With(UserContextAction.class)
     public Result update(Http.Request request, Long id) {
         EquipmentRequest body = JsonBody.parse(request, EquipmentRequest.class);
         String userId = request.attrs().get(UserContextAction.USER_ID);
@@ -55,7 +54,6 @@ public class EquipmentController extends Controller {
     }
 
      /** STEP 6: PATCH /api/equipment/:id/status  body {"status":"Approved"}  ->  200 + the updated record */
-    @With(UserContextAction.class)
     public Result changeStatus(Http.Request request, Long id) {
         StatusChangeRequest body = JsonBody.parse(request, StatusChangeRequest.class);
         String userId = request.attrs().get(UserContextAction.USER_ID);

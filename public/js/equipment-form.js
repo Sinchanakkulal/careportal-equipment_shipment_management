@@ -19,7 +19,7 @@ var FORM_FIELDS = [
 ];
 
 var editId = null;                  // null = add mode, a number = edit mode
-var openedFromHome = false;         // true when the page was opened with ?add=1
+// var openedFromHome = false;         // true when the page was opened with ?add=1
 var SAVE_LABEL_ADD  = "Save Equipment";
 var SAVE_LABEL_EDIT = "Update Equipment";
 
@@ -51,11 +51,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // the Home 
   //  link "+ Add Equipment" goes to equipment.html?add=1
-  if (new URLSearchParams(window.location.search).get("add") === "1") {
-    openedFromHome = true;
-    history.replaceState(null, "", "equipment.html");     // a refresh will not reopen the popup
-    openEquipmentForm(null);
-  }
+  // if (new URLSearchParams(window.location.search).get("add") === "1") {
+  //   openedFromHome = true;
+  //   history.replaceState(null, "", "equipment.html");     // a refresh will not reopen the popup
+  //   openEquipmentForm(null);
+  // }
 });
 
 /* ---------- open / close ---------- */
@@ -105,9 +105,9 @@ function closeEquipmentForm() {
 function handleCloseClick() {
   closeEquipmentForm();
 
-  if (openedFromHome) {
-    window.location.href = "index.html";        // back to Home
-  }
+  // if (openedFromHome) {
+  //   window.location.href = "index.html";        // back to Home
+  // }
 }
 
 /* Puts the popup back into a clean, fully usable state every time it opens */
@@ -243,14 +243,14 @@ function handleSubmit(event) {
 
       closeEquipmentForm();                  // close the popup right away
 
-      if (openedFromHome) {
-        // go back to Home and show the message there
-        try {
-          sessionStorage.setItem("flashMessage", JSON.stringify({ type: "success", text: message }));
-        } catch (e) { /* storage blocked: the page still works, just no message */ }
-        window.location.href = "index.html";
-        return;
-      }
+      // if (openedFromHome) {
+      //   // go back to Home and show the message there
+      //   try {
+      //     sessionStorage.setItem("flashMessage", JSON.stringify({ type: "success", text: message }));
+      //   } catch (e) { /* storage blocked: the page still works, just no message */ }
+      //   window.location.href = "index.html";
+      //   return;
+      // }
 
       showMessage("success", message);       // green banner at the top of the page
 

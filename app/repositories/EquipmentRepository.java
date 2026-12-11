@@ -11,8 +11,8 @@ import java.util.List;
 import java.util.Optional;
 import javax.inject.Singleton;
 
-import controllers.Inject;
-import controllers.Result;
+import javax.inject.Inject;
+import play.mvc.Result;
 import exceptions.DuplicateResourceException;
 import models.Equipment;
 import models.enums.EquipmentStatus;
@@ -126,7 +126,7 @@ public class EquipmentRepository {
     /* ---------- read one ---------- */
 
     public Optional<Equipment> findById(Connection connect,long id) throws SQLException {
-        return findOne(connect,id, true);
+        return findOne(connect,id, false);
     }
 
     /** STEP 5: same as findById, but locks the row until the transaction ends. */

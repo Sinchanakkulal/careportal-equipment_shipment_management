@@ -22,26 +22,27 @@ import models.enums.EntityType;
 public class ActivityRepository {
 
     private static final String COLUMNS =
-            "activity_id, entity_type, entity_id, action_type, description, " +
-            "old_value, new_value, user_id, activity_timestamp";
+            "activity_id, entity_type, entity_id, action_type, " +
+            "old_value, new_value,activity_timestamp, entity_name";
 
+            
     /** activity_timestamp is not set here: MySQL fills it with the current time. */
     public void insert(Connection connection, ActivityLog log) throws SQLException {
-        String sql = "INSERT INTO activity_log " +
-                     "(entity_type, entity_id, action_type, description, old_value, new_value, user_id) " +
-                     "VALUES (?, ?, ?, ?, ?, ?, ?)";
+    String sql = "INSERT INTO activity_log " +
+                 "(entity_type, entity_id, action_type, old_value, new_value, entity_name) " +
+                 "VALUES (?, ?, ?, ?, ?, ?)";
 
-        try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, log.getEntityType().name());
-            statement.setLong(2, log.getEntityId());
-            statement.setString(3, log.getActionType().name());
-            statement.setString(4, log.getDescription());
-            statement.setString(5, log.getOldValue());
-            statement.setString(6, log.getNewValue());
-            statement.setString(7, log.getUserId());
-            statement.executeUpdate();
-        }
+    try (PreparedStatement statement = connection.prepareStatement(sql)) {
+        statement.setString(1, log.getEntityType().name());
+        statement.setLong(2, log.getEntityId());
+        statement.setString(3, log.getActionType().name());
+        statement.setString(4, log.getOldValue());
+        statement.setString(5, log.getNewValue());
+        statement.setString(6, log.getEntityName());
+
+        statement.executeUpdate();
     }
+}
 
     /** Every activity record, newest first. */
     public List<ActivityLog> findAll(Connection connection) throws SQLException {
@@ -65,11 +66,10 @@ public class ActivityRepository {
         log.setEntityType(EntityType.valueOf(rs.getString("entity_type")));
         log.setEntityId(rs.getLong("entity_id"));
         log.setActionType(ActionType.valueOf(rs.getString("action_type")));
-        log.setDescription(rs.getString("description"));
         log.setOldValue(rs.getString("old_value"));
         log.setNewValue(rs.getString("new_value"));
-        log.setUserId(rs.getString("user_id"));
         log.setActivityTimestamp(rs.getObject("activity_timestamp", LocalDateTime.class));
+        log.setEntityName(rs.getString("entity_name"));
         return log;
     }
 }

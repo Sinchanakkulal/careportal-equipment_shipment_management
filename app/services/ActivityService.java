@@ -183,11 +183,9 @@ public class ActivityService {
         log.setEntityType(entityType);
         log.setEntityId(entityId);
         log.setActionType(actionType);
-        log.setDescription(limit(description));
+        
         log.setOldValue(oldValue);
         log.setNewValue(newValue);
-
-        log.setUserId(userId);
 
         repository.insert(connection, log);
     }

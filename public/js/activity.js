@@ -8,7 +8,6 @@ var ACTION_LABELS  = { ADD: "Add", EDIT: "Edit", STATUS_CHANGE: "Status Change" 
 var ACTION_CLASSES = { ADD: "badge-add", EDIT: "badge-edit", STATUS_CHANGE: "badge-status-change" };
 
 var ENTITY_LABELS = { EQUIPMENT: "Equipment", SHIPMENT: "Shipment" };
-var entityNames = { EQUIPMENT: {}, SHIPMENT: {} };
 
 document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("entityTypeFilter").addEventListener("change", applyFilters);
@@ -24,7 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (currentPage < totalPages) { currentPage++; renderPage(); }
   });
 
-  loadEntityNames().then(fetchAllActivity);
+  fetchAllActivity();
 });
 
 
@@ -42,42 +41,9 @@ function fetchAllActivity() {
     });
 }
 
-
-function loadEntityNames() {
-  function toList(result) {
-    return Array.isArray(result) ? result : (result && result.items) || [];
-  }
-
-  var equipmentPromise = getEquipmentList()
-    .then(function (result) {
-      toList(result).forEach(function (e) {
-        entityNames.EQUIPMENT[e.equipmentId] = { name: e.equipmentName };
-      });
-    })
-    .catch(function () { console.warn("Could not load equipment names for the log."); });
-
-  var shipmentPromise = getShipmentList()
-    .then(function (result) {
-      toList(result).forEach(function (s) {
-        entityNames.SHIPMENT[s.shipmentId] = {
-          name: s.trackingNumber,
-          equipment: s.equipmentName
-        };
-        // shipments also tell us equipment names that the equipment call may have missed
-        if (s.equipmentId && !entityNames.EQUIPMENT[s.equipmentId] && s.equipmentName) {
-          entityNames.EQUIPMENT[s.equipmentId] = { name: s.equipmentName };
-        }
-      });
-    })
-    .catch(function () { console.warn("Could not load shipment names for the log."); });
-
-  return Promise.all([equipmentPromise, shipmentPromise]);
-}
-
-/* Returns the looked-up record for an activity row, or null if unknown */
+/* The name comes from the activity row itself (saved by the backend when the action happened) */
 function findEntity(item) {
-  var group = entityNames[item.entityType];
-  return (group && group[item.entityId]) || null;
+  return item.entityName ? { name: item.entityName } : null;
 }
 
 /* ---------- Filters ---------- */
@@ -100,7 +66,6 @@ function prepareSearchText(item) {
     buildDescription(item),
     ACTION_LABELS[item.actionType] || item.actionType,
     item.actionType,
-    item.userId,
     item.oldValue,
     item.newValue,
     entity.name,
@@ -268,7 +233,6 @@ function renderActivityTable(list) {
       "<td><span class='badge " + actionClass + "'>" + escapeHtml(actionLabel) + "</span></td>" +
       "<td>" + escapeHtml(buildDescription(item)) + "</td>" +
       "<td class='changes-cell'>" + buildChangesHtml(item) + "</td>" +
-      "<td class='nowrap'>" + escapeHtml(item.userId) + "</td>" +
       "</tr>";
   });
 
@@ -338,32 +302,26 @@ function humanizeKey(key) {
 }
 
 
-/* Builds the description shown in the log, with the equipment or shipment name.
-   The stored description is not changed. This only affects what is displayed. */
 function buildDescription(item) {
-  var text = item.description || "";
-  var entity = findEntity(item);
-  if (!entity || !entity.name) return text;
+  var OPEN = "\u201C", CLOSE = "\u201D";
+  var type = ENTITY_LABELS[item.entityType] || "Record";
+  var label = type + (item.entityName ? " " + OPEN + item.entityName + CLOSE : " #" + item.entityId);
 
-  var OPEN = "\u201C", CLOSE = "\u201D";               // curly quotes, as in the design doc
-
-  // "...was created for equipment 5"  ->  "...was created for equipment “Wheelchair”"
-  text = text.replace(/for equipment (\d+)/i, function (whole, id) {
-    var equipment = entityNames.EQUIPMENT[id];
-    return equipment ? "for equipment " + OPEN + equipment.name + CLOSE : whole;
-  });
-
-  // the backend description already names the record (add equipment, create shipment): done
-  if (text.indexOf(entity.name) !== -1) return text;
-
-  // otherwise put the name in front:
-  // "Equipment status changed from ..."  ->  "Equipment “Name”: status changed from ..."
-  var typeWord = (ENTITY_LABELS[item.entityType] || "Record");
-  var rest = text.replace(/^(Equipment|Shipment)\s+/i, "");
-
-  var label = typeWord + " " + OPEN + entity.name + CLOSE;
-  if (item.entityType === "SHIPMENT" && entity.equipment) {
-    label += " (" + entity.equipment + ")";
+  if (item.actionType === "ADD") {
+    return label + " was added";
   }
-  return label + ": " + rest;
+
+  if (item.actionType === "STATUS_CHANGE") {
+    return label + " status changed from " + OPEN + item.oldValue + CLOSE +
+           " to " + OPEN + item.newValue + CLOSE;
+  }
+
+  // EDIT: newValue is JSON of the changed fields
+  var fields = [];
+
+  try {
+    fields = Object.keys(JSON.parse(item.newValue)).map(humanizeKey);
+  } catch (e) {}
+
+  return label + (fields.length ? " " + fields.join(", ") + " changed" : " was edited");
 }

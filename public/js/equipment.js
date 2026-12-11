@@ -162,10 +162,14 @@ function fetchAllEquipment() {
     return getEquipmentList({ page: page, size: 100 }).then(function (result) {
       var items = Array.isArray(result) ? result : (result && result.items) || [];
       all = all.concat(items);
+       
 
       var totalPages = (result && result.totalPages) || 1;
-      if (page < totalPages && page < 1000) {      // 1000 = safety stop, never loops forever
+       
+      if (page < totalPages) {    
+           
         return fetchChunk(page + 1);
+
       }
       return all;
     });
@@ -184,7 +188,7 @@ function loadEquipment() {
     .then(function (list) {
       if (myToken !== loadToken) return;          // a newer load started: ignore this answer
 
-      allRecords = Array.isArray(list) ? list : []; ;                          // replace the master copy
+      allRecords = Array.isArray(list) ? list : [];                          // replace the master copy
       dataReady = true;
       refreshView();                              // re-applies whatever is typed in the filters
     })

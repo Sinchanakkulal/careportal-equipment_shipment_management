@@ -6,16 +6,20 @@ var API_BASE="/api";
 function apiRequest(method,url,body){
     var options ={
         method: method,
-        headers: { "Accept" : "application/json"}
+        headers: { "Accept" : "application/json"},
+        credentials: "same-origin"     
     };
+    
+    var token = localStorage.getItem('token');
+    if (token) options.headers["Authorization"] = "Bearer " + token;
 
     if(body !== undefined){
         options.headers["Content-Type"]="application/json";
         options.body = JSON.stringify(body);
     }
 
-    return fetch(API_BASE+ url,options).then(
-            function (response){
+    return fetch(API_BASE+ url,options)
+    .then(function (response){
                 return response.text().then(function (text){
                     var data=null;
                     if(text){
@@ -23,11 +27,18 @@ function apiRequest(method,url,body){
                             data=JSON.parse(text);
                         }catch(e){
                             data=null;
-                        }
+                        }   
                     }
                     if(!response.ok){
-                        var message=(data && (data.message || data.error)) ? (data.message || data.error) : friendlyStatusMessage(response.status);
-                        throw new Error(message);
+                            //url.indexOf('/auth/') !== 0
+                            if (response.status === 401 && url !== '/auth/login' && url !== '/auth/signup') {
+                              localStorage.removeItem('token');
+                              localStorage.removeItem('user');
+                              window.location.href = 'login.html';
+                              return new Promise(function () {});
+                            }     
+                            var message=(data && (data.message || data.error)) ? (data.message || data.error) : friendlyStatusMessage(response.status);
+                            throw new Error(message);
                     }
                     return data;
                 });
@@ -46,15 +57,17 @@ function friendlyStatusMessage(status){
         return "Request failed.please try again";
 }
 
+/* GET /api/auth/index : is the cookie valid? (401 if not) */
+function checkLogin(){
+  return apiRequest("GET","/auth/index");
+}
     /* GET /api/equipment */
-function getEquipmentList() {
-        
+function getEquipmentList() {        
         return apiRequest("GET","/equipment");
 }
 
 /* POST /api/equipment  (body = JSON) */
-function createEquipment(data) {
-  
+function createEquipment(data) {  
   return apiRequest("POST", "/equipment", data);
 }
 
@@ -107,4 +120,18 @@ function changeShipmentStatus(id, newStatus, actualDeliveryDate) {
    (the backend returns newest first) */
 function getActivityList() {
     return apiRequest("GET", "/activity");
+}
+
+/* POST /api/auth/signup  body: { username, fullName, password } */
+function signupUser(data){
+    return apiRequest("POST","/auth/signup",data);
+}
+
+/* POST /api/auth/login  */
+function loginUser(data){
+    return apiRequest("POST","/auth/login",data);
+}
+
+function logoutUser() {
+  return apiRequest("POST", "/auth/logout");
 }

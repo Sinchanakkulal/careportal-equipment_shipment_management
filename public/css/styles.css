@@ -222,11 +222,11 @@ h3{
     font-size: 1.4rem;
 }
 .card-actions{
-    margin-top: auto;
+    /* margin-top: auto; */
     padding-top: 0.8rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    /* display: flex; */
+    /* flex-wrap: wrap; */
+    /* gap: 0.5rem; */
 }
 .btn{
     display: inline-block;
@@ -674,4 +674,147 @@ input:disabled, select:disabled, textarea:disabled {
   white-space: nowrap;
 }
 .nowrap { white-space: nowrap; }
+
+.login-c{
+    border: none;
+    font-size: ;
+}
+
+/* ===== Profile icon + menu (header of every page) ===== */
+.profile {
+  position: relative;
+  margin-left: auto;
+}
+.profile-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--border, #d0d5dd);
+  background: #f2f4f7;
+  color: #475467;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.profile-btn:hover,
+.profile-btn:focus-visible {
+  border-color: var(--primary, #1a6ff0);
+  outline: none;
+}
+.profile-btn.signed-in {
+  background: var(--primary, #1a6ff0);
+  border-color: var(--primary, #1a6ff0);
+  color: #fff;
+}
+.profile-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 1000;
+  width: 240px;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid var(--border, #d0d5dd);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.15);
+  text-align: center;
+}
+.profile-panel .profile-name     { margin: 0; font-weight: 600; word-break: break-word; }
+.profile-panel .profile-username { margin: 0.15rem 0 0.75rem; color: #667085; font-size: 0.9rem; word-break: break-word; }
+.profile-panel .profile-note     { margin: 0 0 0.5rem; color: #667085; font-size: 0.85rem; }
+.profile-panel .profile-action   { display: block; width: 100%; margin-top: 0.5rem; box-sizing: border-box; text-align: center; }
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.profile {
+  position: relative;
+  display: inline-block;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.profile-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.profile-btn:hover {
+  background-color: #1d4ed8;
+}
+
+.profile-menu {
+  position: absolute;
+  right: 0;
+  top: 44px;
+  width: 190px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 12px;
+  z-index: 1000;
+}
+
+.profile-menu[hidden] {
+  display: none;
+}
+
+.profile-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-user {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 2px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #f3f4f6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#logoutBtn {
+  width: 100%;
+  padding: 7px 10px;
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#logoutBtn:hover {
+  background-color: #fecaca;
+}
+
 

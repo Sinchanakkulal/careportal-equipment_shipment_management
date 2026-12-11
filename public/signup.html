@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+    <link rel="stylesheet" href="css/AuthStyle.css">
+    
+</head>
+<body>
+    <div class="wrapper">
+        
+        <h1>Sign up</h1>
+        <form id="form" novalidate autocomplete="off">
+            <p id="error-message"></p>
+            <div>
+                <label for="username-input">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M9.18,10.83Q8,9.65 8,8T9.18,5.18T12,4t2.83,1.18T16,8t-1.17,2.82T12,12T9.18,10.83ZM4,20V17.2q0-0.85 0.44-1.56q0.44-0.71 1.16-1.09q1.55-0.78 3.15-1.16T12,13t3.25,0.39t3.15,1.16q0.72,0.38 1.16,1.09T20,17.2V20H4Z"/></svg>
+                </label>
+
+                 <input type="text" name="username" id="username-input" placeholder="Username" autocomplete="off" onfocus="this.removeAttribute('readonly')"required>  
+            </div>
+            <div>
+                <label for="fullname-input">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M9.18,10.83Q8,9.65 8,8T9.18,5.18T12,4t2.83,1.18T16,8t-1.17,2.82T12,12T9.18,10.83ZM4,20V17.2q0-0.85 0.44-1.56q0.44-0.71 1.16-1.09q1.55-0.78 3.15-1.16T12,13t3.25,0.39t3.15,1.16q0.72,0.38 1.16,1.09T20,17.2V20H4Z"/></svg>
+                </label>
+                <input type="text" name="fullname" id="fullname-input" placeholder="Full name" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')" required>
+            </div>
+            <div class="pw-wrap">
+                <label for="password-input">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M6,22q-0.82,0-1.41-0.59T4,20V10Q4,9.17 4.59,8.59T6,8H7V6Q7,3.92 8.46,2.46T12,1t3.54,1.46T17,6V8h1q0.82,0 1.41,0.59T20,10V20q0,0.82-0.59,1.41T18,22H6Zm7.41-5.59Q14,15.83 14,15t-0.59-1.41T12,13t-1.41,0.59Q10,14.18 10,15t0.59,1.41T12,17t1.41-0.59ZM9,8h6V6q0-1.25-0.88-2.13T12,3T9.88,3.88T9,6V8Z"/></svg>
+                </label>
+                <input type="password" name="password" id="password-input" placeholder="Password" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" required>
+                <button type="button" class="pw-eye" aria-label="Show password">
+      
+                <!-- Closed eye initially -->
+                <svg viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2">
+
+                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                    <line x1="3" y1="3" x2="21" y2="21"/>
+
+                </svg>
+
+            </button>
+            </div>
+            <div>
+                <label for="repeat-password-input">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M11,19h2V16h3V14H13V11H11v3H8v2h3v3ZM6,22q-0.82,0-1.41-0.59T4,20V10Q4,9.17 4.59,8.59T6,8H7V6Q7,3.92 8.46,2.46T12,1t3.54,1.46T17,6V8h1q0.82,0 1.41,0.59T20,10V20q0,0.82-0.59,1.41T18,22H6ZM9,8h6V6q0-1.25-0.88-2.13T12,3T9.88,3.88T9,6V8Z"/></svg>
+                </label>
+                <input type="password" name="repeat-password" id="repeat-password-input" placeholder="Confirm Password" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" required>
+                
+            </div>
+            <button type="submit">Sign up</button>
+        </form>
+        <p>Already have an account? <a href="Login.html">Login</a></p>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

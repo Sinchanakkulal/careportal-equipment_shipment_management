@@ -13,6 +13,7 @@ import play.mvc.Result;
 import play.mvc.With;
 import services.ShipmentService;
 
+@With(UserContextAction.class)
 public class ShipmentController extends Controller {
 
     private final ShipmentService shipmentService;
@@ -23,7 +24,7 @@ public class ShipmentController extends Controller {
     }
 
     /** POST /api/shipments  ->  201 + the created shipment */
-    @With(UserContextAction.class)
+    
     public Result create(Http.Request request) {
         ShipmentRequest body = JsonBody.parse(request, ShipmentRequest.class);
         String userId = request.attrs().get(UserContextAction.USER_ID);
@@ -41,7 +42,6 @@ public class ShipmentController extends Controller {
     }
 
     /** PUT /api/shipments/:id  ->  200 + the updated shipment */
-    @With(UserContextAction.class)
     public Result update(Http.Request request, Long id) {
         ShipmentRequest body = JsonBody.parse(request, ShipmentRequest.class);
         String userId = request.attrs().get(UserContextAction.USER_ID);
@@ -50,7 +50,6 @@ public class ShipmentController extends Controller {
     }
 
     /** PATCH /api/shipments/:id/status  body {"status":"Delivered","actualDeliveryDate":"2026-11-05"} */
-    @With(UserContextAction.class)
     public Result changeStatus(Http.Request request, Long id) {
         StatusChangeRequest body = JsonBody.parse(request, StatusChangeRequest.class);
         String userId = request.attrs().get(UserContextAction.USER_ID);

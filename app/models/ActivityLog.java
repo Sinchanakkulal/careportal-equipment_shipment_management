@@ -10,11 +10,10 @@ public class ActivityLog {
     private EntityType entityType;
     private Long entityId;
     private ActionType actionType;
-    private String description;
     private String oldValue;
     private String newValue;
-    private String userId;
     private LocalDateTime activityTimestamp;
+    private String entityName;
 
     public Long getActivityId() { return activityId; }
     public void setActivityId(Long activityId) { this.activityId = activityId; }
@@ -28,19 +27,16 @@ public class ActivityLog {
     public ActionType getActionType() { return actionType; }
     public void setActionType(ActionType actionType) { this.actionType = actionType; }
 
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
-
     public String getOldValue() { return oldValue; }
     public void setOldValue(String oldValue) { this.oldValue = oldValue; }
 
     public String getNewValue() { return newValue; }
     public void setNewValue(String newValue) { this.newValue = newValue; }
 
-    public String getUserId() { return userId; }
-    public void setUserId(String userId) { this.userId = userId; }
-
     public LocalDateTime getActivityTimestamp() { return activityTimestamp; }
     public void setActivityTimestamp(LocalDateTime activityTimestamp) { this.activityTimestamp = activityTimestamp; }
+
+    public String getEntityName(){ return entityName; }
+    public void setEntityName(String entityName){ this.entityName = entityName; }
 
 }
