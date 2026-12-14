@@ -1,0 +1,9 @@
+
+target/
+project/target/
+.git/
+.idea/
+.bsp/
+.metals/
+.env
+*.log
